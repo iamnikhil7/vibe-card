@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vibe Card
 
-## Getting Started
+**Show the world your mood.** Vibe Card is a small web app for making a shareable card that captures how you are feeling right now. Add your photo, pick a mood and a style, watch the card update as you go, and download it as an image to share.
 
-First, run the development server:
+## What it does
+
+- **Landing page** that explains the idea and invites you to make a card.
+- **Card creator** with a live preview: upload a photo, choose a mood, and style the card.
+- **Download as an image** so the card can be posted anywhere.
+- **Saved cards** stored in a Supabase database.
+
+## Built with
+
+- [Next.js 16](https://nextjs.org) and React 19, written in TypeScript
+- Tailwind CSS 4 and Lucide icons
+- html-to-image for exporting cards
+- [Supabase](https://supabase.com) for storing cards
+- Deployed on [Vercel](https://vercel.com)
+
+## Run it locally
+
+You need Node.js 20 or newer.
+
+```bash
+git clone https://github.com/iamnikhil7/vibe-card.git
+cd vibe-card
+npm install
+cp .env.example .env.local
+```
+
+Fill in your Supabase project URL and anon key in `.env.local`, and run the SQL in `supabase/migrations/` in your Supabase SQL editor. Then start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The landing page and card preview work without Supabase; saving cards needs it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Import the repository into Vercel, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` as environment variables, and deploy.
 
-## Learn More
+## Background
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vibe Card started as an experiment inside a design-tools repository and now lives in its own repository.
